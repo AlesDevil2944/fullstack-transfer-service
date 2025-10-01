@@ -1,0 +1,19 @@
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Java/Maven specific
+/transferservice/target/
+/transferservice/pom.xml.tag
+/transferservice/pom.xml.releaseBackup
+/transferservice/pom.xml.versionsBackup
+/transferservice/release.properties
+
+# Node/React specific
+/transfer-ui/node_modules/
+/transfer-ui/build/
+/transfer-ui/.pnp.*
+/transfer-ui/.env.local
+/transfer-ui/npm-debug.log*
