@@ -1,70 +1,152 @@
-# Getting Started with Create React App
+Simple Money Transfer Service 💸
+A full-stack web application that simulates a basic international money transfer service, inspired by the core functionality of Wise (formerly TransferWise). This project demonstrates a decoupled architecture using a Spring Boot backend for the core logic and a React frontend for the user interface.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+📜 Project Description
+This application provides a simplified backend and frontend to perform money transfers between pre-defined bank accounts. The core idea is to showcase a robust backend handling transactional operations and a clean, user-friendly frontend to interact with it. The backend exposes a REST API that the React UI consumes to execute transfers.
 
-## Available Scripts
+The initial setup includes two sample accounts (one USD, one EUR) with starting balances, allowing for immediate testing of the transfer functionality.
 
-In the project directory, you can run:
+✨ Core Features
+Backend API: Built with Spring Boot to handle business logic.
 
-### `npm start`
+RESTful Endpoints: A clear and simple /transfer endpoint.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Transactional Logic: Ensures that a transfer is an "all or nothing" operation to maintain data integrity.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+In-Memory Database: Uses H2 Database for easy setup and testing, pre-populated with sample data on startup.
 
-### `npm test`
+Decoupled Frontend: A React single-page application for user interaction.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+API Proxying: Configured for smooth communication between the frontend and backend during development.
 
-### `npm run build`
+🛠️ Tech Stack
+Backend
+Java 17
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Spring Boot 3
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Spring Web
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Spring Data JPA
 
-### `npm run eject`
+Maven
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+H2 Database (In-Memory)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Frontend
+React 18
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+JavaScript (ES6+)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+HTML5 & CSS3
 
-## Learn More
+npm
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+🏗️ System Architecture
+A simple diagram illustrating the flow of information in the application:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+[ User on Browser ] <--> [ React Frontend (on port 3000) ]
+        |
+        | (API Request via Proxy)
+        v
+[ Spring Boot Backend (on port 8080) ] <--> [ H2 In-Memory Database ]
 
-### Code Splitting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+🚀 Getting Started
+Follow these instructions to get the project up and running on your local machine.
 
-### Analyzing the Bundle Size
+Prerequisites
+Make sure you have the following software installed:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Java JDK 17 or later
 
-### Making a Progressive Web App
+Apache Maven
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Node.js and npm
 
-### Advanced Configuration
+1. Backend Setup (transferservice)
+# 1. Clone the repository
+git clone [https://github.com/](https://github.com/)[YOUR_GITHUB_USERNAME]/transferservice.git
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+# 2. Navigate to the backend project directory
+cd transferservice
 
-### Deployment
+# 3. Build the project with Maven
+# This will also download all the necessary dependencies
+mvn clean install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+# 4. Run the Spring Boot application
+mvn spring-boot:run
 
-### `npm run build` fails to minify
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The backend server will start on http://localhost:8080. You will see a log in the console indicating that two sample accounts have been created.
+
+2. Frontend Setup (transfer-ui)
+# 1. Open a new terminal window
+
+# 2. Navigate to the frontend project directory
+cd ../transfer-ui
+
+# 3. Install the required npm packages
+npm install
+
+# 4. Start the React development server
+npm start
+
+
+The frontend application will start and automatically open in your browser at http://localhost:3000.
+
+Usage
+Open your browser to http://localhost:3000.
+
+Use the pre-populated account IDs for your first transfer:
+
+From Account ID: 1 (USD Account)
+
+To Account ID: 2 (EUR Account)
+
+Enter an amount to transfer (e.g., 100).
+
+Click "Send Money" and observe the success message.
+
+📝 API Endpoint
+The backend exposes the following REST endpoint:
+
+Method
+
+URL
+
+Body (JSON)
+
+Description
+
+POST
+
+/transfer
+
+{ "fromAccountId": 1, "toAccountId": 2, "amount": 100 }
+
+Executes a money transfer between the two accounts.
+
+🔮 Future Enhancements
+This project is a foundation. Here are some features that could be added next:
+
+User Authentication: Implement user registration and login with Spring Security.
+
+Real Exchange Rates: Integrate with a third-party API to get live currency exchange rates.
+
+Persistent Database: Switch from H2 to a persistent database like PostgreSQL.
+
+Transaction History: Create an endpoint and UI to view past transactions.
+
+Improved UI/UX: Enhance the frontend with a component library like Material-UI.
+
+Unit & Integration Tests: Add JUnit tests to ensure the backend logic is reliable.
+
+🤝 Contributing
+Contributions are welcome! If you have suggestions for improvements, please feel free to create an issue or submit a pull request.
+
+📄 License
+This project is licensed under the MIT License. See the LICENSE file for details.
+
+Created by Prajwal Hedaoo
